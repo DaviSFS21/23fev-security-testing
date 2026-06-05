@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Login</h1>
+  <p class="meta">Credenciais de teste: <code>alice / senha123</code> ou <code>admin / admin@2024</code></p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/login">
+    <label>Usuario</label>
+    <input type="text" name="username" autocomplete="off">
+    <label>Senha</label>
+    <input type="password" name="password" autocomplete="off">
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="meta" style="margin-top:14px">
+    Dica de ataque (modo vulneravel): tente o usuario
+    <code>' OR '1'='1' --</code> com qualquer senha.
+  </p>
+</div>
+{% endblock %}

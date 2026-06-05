@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Portal de Notas</h1>
+  <p>Aplicacao didatica do trabalho de <strong>Security Testing (SF21)</strong>.
+     Contem 3 vulnerabilidades intencionais para demonstracao:</p>
+  <ul>
+    <li><strong>SQL Injection</strong> no login &rarr; detectado com <em>sqlmap</em></li>
+    <li><strong>Cross-Site Scripting (XSS)</strong> no mural &rarr; detectado com <em>Dalfox</em></li>
+    <li><strong>Path Traversal</strong> no download &rarr; detectado com <em>ffuf</em></li>
+  </ul>
+  {% if user %}
+    <p class="meta">Sessao iniciada como: <strong>{{ user }}</strong> &middot; <a href="/logout">sair</a></p>
+  {% endif %}
+  <p class="meta">Estado atual: {% if secure_mode %}correcoes ATIVAS (SECURE_MODE=1){% else %}vulnerabilidades ATIVAS (SECURE_MODE=0){% endif %}.</p>
+</div>
+{% endblock %}

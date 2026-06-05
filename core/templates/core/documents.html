@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Documentos</h1>
+  <p class="meta">Arquivos disponiveis para download (armazenados em <code>media/protected/</code>).</p>
+  <ul>
+    {% for doc in documents %}
+      <li><a href="/download?file={{ doc.filename }}">{{ doc.title }}</a> <span class="meta">({{ doc.filename }})</span></li>
+    {% empty %}
+      <li class="meta">Nenhum documento cadastrado.</li>
+    {% endfor %}
+  </ul>
+  <p class="meta" style="margin-top:10px">
+    Dica de ataque (modo vulneravel): acesse
+    <code>/download?file=../../notesportal/settings.py</code>
+  </p>
+</div>
+{% endblock %}

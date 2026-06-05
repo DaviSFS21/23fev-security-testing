@@ -1,0 +1,11 @@
+relatorio.txt
+manual.txt
+../settings.py
+../../notesportal/settings.py
+../../../notesportal/settings.py
+../../manage.py
+..%2f..%2fnotesportal%2fsettings.py
+....//....//notesportal//settings.py
+../../../../etc/passwd
+../../../../../../etc/passwd
+..\..\notesportal\settings.py
